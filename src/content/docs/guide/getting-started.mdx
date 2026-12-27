@@ -36,18 +36,22 @@ The build writes `dist/cli.mjs`. In the rest of this guide `paperflow` stands fo
 ## Create a study
 
 ```sh
-paperflow init my-study --name my-study --title "My study" --purpose "One sentence on what the study is for"
+paperflow init my-study --name my-study --title "My study" --purpose "One sentence on what the study is for" \
+  --member ana --member-name "Ana"
 ```
+
+Every study has a team, and its records name members by ID. `--member` writes `TEAM.yaml` with the first one.
 
 `init` creates `STUDY.yaml`, an empty `products/products.yaml`, the two files in `presentation/`, empty `sources/`, `hypotheses/`, `data/` and `rules/` folders (`questions/` is created by the first `paperflow new question`), and a `.gitignore` that contains `.paperflow/`. Running it in a folder that already holds a study is an error.
 
 ## Add an object and check
 
-`new` allocates the next free ID and writes a template. A hypothesis needs a title:
+`new` allocates the next free ID and writes a template. A hypothesis needs a title and the member ID of whoever drafted it. The stage a hypothesis is at must also be assigned to a member, or `validate` reports `E-UNASSIGNED`. A new hypothesis starts at the `innovation` stage, which establishes what is new about the claim compared with the closest existing work:
 
 ```sh
 cd my-study
-paperflow new hypothesis --title "Addition is associative in the integers"
+paperflow new hypothesis --title "Addition is associative in the integers" --by ana
+paperflow assign H-001 innovation --to ana
 paperflow validate
 ```
 
@@ -56,13 +60,36 @@ A hypothesis is split into questions before its rule is frozen. A question belon
 ```sh
 paperflow new question --hypothesis H-001 --title "Integer counterexample search" \
   --question "Among random integer triples, does any triple give different results in the two addition orders?" \
-  --approach "Draw random triples and compare the two orders with exact arithmetic"
+  --approach "Draw random triples and compare the two orders with exact arithmetic" --by ana
+paperflow new dataset --title "Random integer triples"
 paperflow link Q-001 D-001
 ```
 
 See [Splitting a hypothesis into questions](/guide/questions/).
 
 `validate` prints every issue and exits with `0` when there is no error. Warnings do not change the exit code, but each one should be fixed or deliberately accepted. Add `--json` when a script or an LLM reads the result. [Issue codes](/guide/issue-codes/) explains every code.
+
+## Ask what comes next
+
+```sh
+paperflow next
+```
+
+`next` reads the records and names one thing to do. After the commands above it prints:
+
+```text
+Next: describe-hypothesis  H-001  Addition is associative in the integers
+Why: the hypothesis has no statement or no prediction
+Do: Write `statement` (the claim) and `prediction` (what the data looks like if it is true)
+Ask the person: Read the claim and the prediction back: is this what you mean?
+Edit: hypotheses/H-001.yaml
+Skill: draft-hypothesis
+Assigned: ana
+```
+
+Do that step and run `next` again. `Ask the person` marks something a person has to decide or supply: an LLM asks and waits for the answer. `next` writes nothing and builds nothing. See the [CLI reference](/guide/cli-reference/#find-the-next-step) for every line of the answer.
+
+`next` is not yet in a released version of `@paperflow-org/paperflow`. Until it is, build the CLI from the repository, as in [Get the CLI](#get-the-cli).
 
 ## The working loop
 

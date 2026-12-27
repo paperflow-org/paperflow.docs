@@ -41,6 +41,8 @@ Every study numbers its objects from `001`, so a reference into a study always c
 8. **Battle test (optional).** Before the paper goes out, AI reviewers attack the latest snapshot with `paper ai-review` (see below). Their comments are recorded like a person's and answered the same way.
 9. **Review and revise.** Each reviewer comment is a small record with an anonymous label, a one-line gist, links to what it concerns, a disposition and the response. Revising goes back to sorting or writing, and ends with a new snapshot, `v2`.
 
+`paperflow paper next` follows this order and names the step the paper is at, with its commands and the files to edit. Without a `PAPER.yaml` in the folder, the step is to create the paper. It is not yet in a released version; see the [CLI reference](/guide/cli-reference/#find-the-next-step).
+
 ## The export index
 
 The index is a manifest of locations, not of content. It lists, in a fixed order, the paper, its sections in the order of the outline (with the file and anchor of each section's text, and the blocks of a section with its own text), the products each section shows with their data files and hashes, the records of the cited sources, and the datasets, rules and verdicts for an appendix. Paths are relative to the paper's folder. Markers in the text are left as they are: the typesetting tool parses them and reads a cell's value from the product's data file or from `paperflow trace`. Output has no timestamps.

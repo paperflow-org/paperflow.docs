@@ -72,6 +72,8 @@ paperflow poster export posters/roadshow --out index.json
 5. **Snapshot.** `poster snapshot` records the hash of everything the poster shows, commits that file and tags it `poster/<name>/vN`. Commit the poster and its studies first. A later change to something the poster shows is reported as `W-POSTER-STALE`.
 6. **Export.** `poster export` writes an index of panels, locations and hashes for a typesetting tool.
 
+`paperflow poster next posters/roadshow` names the step the poster is at, with its commands and the files to edit. `poster next` is not yet in a released version. See the [CLI reference](/guide/cli-reference/#find-the-next-step).
+
 The <a href={SKILLS_URL}>`write-poster` Skill</a> walks an LLM through these steps. You own the message, the choice of results and the wording.
 
 ## Drawing and printing

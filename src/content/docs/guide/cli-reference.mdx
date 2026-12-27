@@ -62,6 +62,30 @@ A dataset does not name the hypothesis it serves any more (`link D-001 H-001` is
 | `verify [study-dir]` | Check every recorded hash: manifests, source copies and product outputs. `--offline` checks only the hashes recorded in git |
 | `status [study-dir]` | Show recorded verdicts, the stage of each hypothesis (`questions`, `rule`, `data`, `products`, `verdict`, `report` or `done`) with the Skill that handles it, stale products and the objects that need attention. Exits `1` when `validate` would |
 
+### Find the next step
+
+| Command | What it does |
+| --- | --- |
+| `next [study-dir]` | Say the one thing to do next on a study, with the commands to run. Options: `--hypothesis <id>` for the next step of that hypothesis only |
+
+`next`, [`paper next`](#write-a-paper) and [`poster next`](#make-a-poster) are not yet in a released version. Each reads the records, names one action and writes nothing. It exits `0` whenever it can answer, also when there are errors; the action is then to fix them. Run on a folder of another kind, such as `next` on a paper, it exits `2` and names the command to use.
+
+For a study the order is: create the study and its team, fix errors, create a hypothesis, then the first missing item of the hypothesis at the earliest stage (innovation, questions, dataset and product placeholders, decision rule, freeze, data, products, verdict, report section), and last, ask what to test next.
+
+| Line | `--json` field in `next` | Meaning |
+| --- | --- | --- |
+| `Next` | `step`, `hypothesis`, `title` | The step, such as `create-hypothesis`, `freeze-rule` or `fix-errors` |
+| `Why`, `Do` | `reason`, `action` | Why this comes next and what to do |
+| `Ask the person` | `ask` | A person decides or supplies something here. A command listed with a question is not permission to run it |
+| `About` | `refs` | The objects the step concerns |
+| (indented lines) | `issues` | The errors to fix |
+| `Run` | `commands` | Commands to run in order, with every `<...>` filled in |
+| `Edit` | `files` | Files to edit by hand |
+| `Skill` | `skill` | The [Skill](/guide/skills/) that explains the step |
+| `Assigned` | `assignee`, `due` | Who is assigned the stage and by when |
+
+For a study with more than one open hypothesis, an `Also open` line, `others` in `--json`, lists the next step of each of the others.
+
 ### Look things up
 
 | Command | What it does |
@@ -90,6 +114,7 @@ A dataset does not name the hypothesis it serves any more (`link D-001 H-001` is
 | `paper ai-review import <answer-file> [paper-dir] --reviewer <id>` | Record the JSON answer of a prompt that was run by hand (`-` reads standard input). Options: `--agent` (the program that answered, default `manual`), `--dry-run`, `--again` |
 | `paper validate [paper-dir]` | Check the paper and every reference into its studies. Exits `1` on errors |
 | `paper status [paper-dir]` | Show the scope, how much of the inventory has a role, the outline, review comments and the latest snapshot |
+| `paper next [paper-dir]` | Say the one thing to do next on the paper: errors, then scope, materials, outline, sections, products, review comments and revisions, snapshot and export. See [Find the next step](#find-the-next-step) |
 | `paper snapshot [paper-dir]` | Write the next version, `snapshots/vN.yaml`, with the hash of every study object and section text the paper uses. Refused while there are errors |
 | `paper export [paper-dir]` | Write the export index of paths and hashes (`--out <file>`). Refused while there are errors, stale inputs, products that are not `ok` or pending comments |
 
@@ -104,6 +129,7 @@ A reference into a study carries the alias from `PAPER.yaml`, such as `assoc:H-0
 | `poster init [poster-dir]` | Create the folder skeleton of a poster with four panels. Options: `--study alias=path` and `--author` (repeat for several), `--name`, `--title` (required), `--subtitle`, `--event`, `--language` |
 | `poster validate [poster-dir]` | Check the poster and every reference into its studies. Exits `1` on errors |
 | `poster status [poster-dir]` | Show what the poster displays, what is not `ok` and what changed since the latest snapshot |
+| `poster next [poster-dir]` | Say the one thing to do next on the poster: errors, then content, panels, text, products, snapshot and export. See [Find the next step](#find-the-next-step) |
 | `poster snapshot [poster-dir]` | Write `snapshots/vN.yaml`, commit it and tag it. Options: `--force` (take it over uncommitted changes, marked dirty), `--push`, `--trailer <line>` |
 | `poster export [poster-dir]` | Write the export index of panels, locations and hashes (`--out <file>`). Refused while there are errors, products that are not `ok`, a stale snapshot or none |
 
