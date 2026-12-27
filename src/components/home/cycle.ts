@@ -167,9 +167,9 @@ export const STAGES: CycleItem[] = [
     kind: "stage",
     name: "Next loop",
     short: "Next",
-    summary: "Ask what the result makes you want to test next, and start again from a new hypothesis.",
+    summary: "Ask what comes next: a paper or a poster of the result, another hypothesis that starts the loop again, or stopping here.",
     roles: {
-      person: "Chooses whether to start another loop or to stop.",
+      person: "Chooses a paper, a poster, another loop or to stop.",
       llm: "Offers follow-ups that the verdicts suggest: an inconclusive result, a limit that was named, a control.",
       cli: "`impact` lists what a reused rule, dataset or source would reach before anything changes.",
     },
