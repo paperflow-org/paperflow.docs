@@ -8,7 +8,7 @@ The product itself is at [paperflow-org/paperflow](https://github.com/paperflow-
 
 ## Develop
 
-The site is built with Astro and Starlight. It uses pnpm and Node 22 or later.
+The site is built with Astro and Starlight. It uses pnpm and Node 22.23.4 or later (the minimum of Astro; CI uses Node 24).
 
 ```sh
 pnpm install
