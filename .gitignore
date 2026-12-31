@@ -21,3 +21,13 @@ Thumbs.db
 
 # Scratch
 .tmp/
+
+# macOS
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+__MACOSX/
